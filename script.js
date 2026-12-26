@@ -5,12 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const navItems = document.querySelectorAll(".nav-links a");
   const currentYear = document.getElementById("currentYear");
 
-  // Dynamic copyright year
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
 
-  // Mobile navigation
   function closeMenu() {
     navLinks.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
@@ -42,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  // Close menu when tapping outside navigation
   document.addEventListener("click", event => {
 
     const clickedInside =
@@ -55,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  // Highlight active navigation section
   const sections = document.querySelectorAll("main section[id]");
 
   const observer = new IntersectionObserver(entries => {
