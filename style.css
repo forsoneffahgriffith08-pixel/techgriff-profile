@@ -1,3 +1,4 @@
+
 :root {
   --bg: #0b0d12;
   --surface: #151923;
@@ -63,9 +64,17 @@ button {
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  display: block;
+  width: 150px;
+  max-height: 58px;
+  height: auto;
+  object-fit: contain;
 }
 
 .logo span {
@@ -111,8 +120,8 @@ button {
 }
 
 .hero {
-  min-height: 570px;
-  padding: 80px 7%;
+  min-height: auto;
+  padding: 35px 7% 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -228,8 +237,8 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  padding-top: 10px;
-  padding-bottom: 85px;
+  padding-top: 5px;
+  padding-bottom: 30px;
 }
 
 .home-nav-card {
@@ -300,8 +309,22 @@ button {
   transform: translateX(5px);
 }
 
+.more-about-container {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.more-about-container .btn {
+  display: inline-block;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .section {
-  padding: 95px 0;
+  padding: 45px 0 35px;
 }
 
 .section-dark {
@@ -309,7 +332,7 @@ button {
 }
 
 .section-heading {
-  margin-bottom: 35px;
+  margin-bottom: 25px;
 }
 
 .section-heading h2 {
@@ -470,13 +493,24 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   padding: 11px 20px;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: 7px;
   color: var(--white);
   font-size: 14px;
   transition: border-color .25s, color .25s;
   overflow-wrap: anywhere;
+}
+
+.contact-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
 }
 
 .contact-link:hover {
@@ -505,7 +539,6 @@ button {
   }
 
   .hero {
-    min-height: 530px;
     gap: 25px;
   }
 
@@ -533,6 +566,11 @@ button {
 
   .navbar {
     min-height: 68px;
+  }
+
+  .logo img {
+    width: 135px;
+    max-height: 52px;
   }
 
   .menu-toggle {
@@ -581,8 +619,8 @@ button {
   }
 
   .hero {
-    min-height: 0;
-    padding: 75px 5% 55px;
+    min-height: auto;
+    padding: 35px 5% 25px;
     text-align: center;
   }
 
@@ -603,7 +641,7 @@ button {
     grid-template-columns: 1fr;
     gap: 15px;
     padding-top: 5px;
-    padding-bottom: 65px;
+    padding-bottom: 25px;
   }
 
   .home-nav-card {
@@ -611,8 +649,16 @@ button {
     padding: 22px;
   }
 
+  .more-about-container {
+    margin-top: 4px;
+  }
+
   .section {
-    padding: 70px 0;
+    padding: 35px 0 25px;
+  }
+
+  .section-heading {
+    margin-bottom: 22px;
   }
 
   .card-grid,
@@ -659,63 +705,5 @@ button {
   *::after {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
-  }
-}
-
-.hero {
-  min-height: auto;
-  padding: 35px 7% 25px;
-}
-
-.home-navigation {
-  padding-top: 5px;
-  padding-bottom: 30px;
-}
-
-.section {
-  padding-top: 45px;
-  padding-bottom: 35px;
-}
-
-.section-heading {
-  margin-bottom: 25px;
-}
-
-@media (max-width: 600px) {
-  .hero {
-    min-height: auto;
-    padding: 35px 5% 25px;
-  }
-
-  .home-navigation {
-    padding-top: 5px;
-    padding-bottom: 25px;
-  }
-
-  .section {
-    padding-top: 35px;
-    padding-bottom: 25px;
-  }
-
-  .section-heading {
-    margin-bottom: 22px;
-  }
-}
-.more-about-container {
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  margin: 12x 0 0;
-  text-align: center;
-}
-
-.more-about-container .btn {
-  display: inline-block;
-  margin-bottom: 2px;
-}
-
-@media (max-width: 600px) {
-  .more-about-container {
-    margin-top: 4px;
   }
 }
