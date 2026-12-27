@@ -1,9 +1,10 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   const navItems = document.querySelectorAll(".nav-links a");
-  const currentYear = document.getElementById("currentYear");
   const panels = document.querySelectorAll(".tab-panel");
+  const currentYear = document.getElementById("currentYear");
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
@@ -29,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     panels.forEach(panel => {
       const isSelected = panel.id === tabId;
+
       panel.hidden = !isSelected;
       panel.setAttribute("aria-hidden", String(!isSelected));
     });
@@ -45,8 +47,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (updateURL && window.location.hash !== `#${tabId}`) {
-      window.history.pushState(null, "", `#${tabId}`);
+    if (updateURL) {
+      const newHash = `#${tabId}`;
+
+      if (window.location.hash !== newHash) {
+        window.history.pushState(null, "", newHash);
+      }
     }
 
     closeMenu();
@@ -70,11 +76,16 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
+    navLinks.addEventListener("click", event => {
+      event.stopPropagation();
+    });
+
     document.addEventListener("click", event => {
-      if (
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
+      const clickedInsideMenu =
+        navLinks.contains(event.target) ||
+        menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu) {
         closeMenu();
       }
     });
@@ -105,9 +116,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openTabFromURL() {
     const tabId = window.location.hash.slice(1);
-    const panel = document.getElementById(tabId);
 
-    if (panel && panel.classList.contains("tab-panel")) {
+    if (
+      tabId &&
+      document.getElementById(tabId)?.classList.contains("tab-panel")
+    ) {
       openTab(tabId, false);
     } else {
       openTab("home", false);
