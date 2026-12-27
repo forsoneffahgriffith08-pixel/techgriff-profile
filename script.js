@@ -1,12 +1,74 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   const navItems = document.querySelectorAll(".nav-links a");
   const panels = document.querySelectorAll(".tab-panel");
   const currentYear = document.getElementById("currentYear");
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const THEME_KEY = "techgriff_theme";
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
+  }
+
+  function applyTheme(theme, savePreference = true) {
+    const selectedTheme = theme === "light" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", selectedTheme);
+
+    if (themeIcon) {
+      themeIcon.textContent = selectedTheme === "dark" ? "☀" : "☾";
+    }
+
+    if (themeToggle) {
+      const nextTheme = selectedTheme === "dark" ? "light" : "dark";
+      const label = `Switch to ${nextTheme} theme`;
+
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("title", label);
+    }
+
+    if (themeColor) {
+      themeColor.setAttribute(
+        "content",
+        selectedTheme === "dark" ? "#0b0d12" : "#f5f6f8"
+      );
+    }
+
+    if (savePreference) {
+      try {
+        localStorage.setItem(THEME_KEY, selectedTheme);
+      } catch (error) {
+        return;
+      }
+    }
+  }
+
+  let savedTheme = "dark";
+
+  try {
+    const storedTheme = localStorage.getItem(THEME_KEY);
+
+    if (storedTheme === "light" || storedTheme === "dark") {
+      savedTheme = storedTheme;
+    }
+  } catch (error) {
+    savedTheme = "dark";
+  }
+
+  applyTheme(savedTheme, false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme") || "dark";
+
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
   }
 
   function closeMenu() {
