@@ -705,7 +705,7 @@ button {
   display: flex;
   justify-content: center;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 6x 0 0;
   text-align: center;
 }
 
@@ -716,6 +716,6 @@ button {
 
 @media (max-width: 600px) {
   .more-about-container {
-    margin-top: 12px;
+    margin-top: 6px;
   }
 }
