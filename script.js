@@ -1,6 +1,4 @@
-
 document.addEventListener("DOMContentLoaded", () => {
-
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   const navItems = document.querySelectorAll(".nav-links a");
@@ -12,58 +10,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeMenu() {
-
     if (!menuToggle || !navLinks) return;
 
     navLinks.classList.remove("open");
-
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
-
   }
 
-  if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", () => {
-
-      const isOpen = navLinks.classList.toggle("open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-
-    });
-
-    document.addEventListener("click", event => {
-
-      const clickedInside =
-        navLinks.contains(event.target) ||
-        menuToggle.contains(event.target);
-
-      if (!clickedInside) {
-        closeMenu();
-      }
-
-    });
-
-    document.addEventListener("keydown", event => {
-
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-
-    });
-
-  }
-
-  function openTab(tabId, updateURL = false) {
-
+  function openTab(tabId, updateURL = true) {
     const selectedPanel = document.getElementById(tabId);
 
     if (
@@ -74,22 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     panels.forEach(panel => {
-
       const isSelected = panel.id === tabId;
-
       panel.hidden = !isSelected;
-
-      panel.setAttribute(
-        "aria-hidden",
-        String(!isSelected)
-      );
-
+      panel.setAttribute("aria-hidden", String(!isSelected));
     });
 
     navItems.forEach(link => {
-
-      const isActive =
-        link.getAttribute("href") === `#${tabId}`;
+      const isActive = link.getAttribute("href") === `#${tabId}`;
 
       link.classList.toggle("active", isActive);
 
@@ -98,17 +43,10 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         link.removeAttribute("aria-current");
       }
-
     });
 
-    if (updateURL) {
-
-      const newHash = `#${tabId}`;
-
-      if (window.location.hash !== newHash) {
-        window.history.pushState(null, "", newHash);
-      }
-
+    if (updateURL && window.location.hash !== `#${tabId}`) {
+      window.history.pushState(null, "", `#${tabId}`);
     }
 
     closeMenu();
@@ -117,57 +55,67 @@ document.addEventListener("DOMContentLoaded", () => {
       top: 0,
       behavior: "auto"
     });
+  }
 
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
   }
 
   document.addEventListener("click", event => {
-
     const link = event.target.closest('a[href^="#"]');
 
     if (!link) return;
 
-    const tabId = link.getAttribute("href").substring(1);
+    const tabId = link.getAttribute("href").slice(1);
     const targetPanel = document.getElementById(tabId);
 
     if (
       targetPanel &&
       targetPanel.classList.contains("tab-panel")
     ) {
-
       event.preventDefault();
-      openTab(tabId, true);
-
+      openTab(tabId);
     }
-
   });
 
   function openTabFromURL() {
+    const tabId = window.location.hash.slice(1);
+    const panel = document.getElementById(tabId);
 
-    const tabId = window.location.hash.substring(1);
-
-    if (tabId) {
-
-      const panel = document.getElementById(tabId);
-
-      if (
-        panel &&
-        panel.classList.contains("tab-panel")
-      ) {
-
-        openTab(tabId, false);
-        return;
-
-      }
-
+    if (panel && panel.classList.contains("tab-panel")) {
+      openTab(tabId, false);
+    } else {
+      openTab("home", false);
     }
-
-    openTab("home", false);
-
   }
 
   window.addEventListener("popstate", openTabFromURL);
   window.addEventListener("hashchange", openTabFromURL);
 
   openTabFromURL();
-
 });
