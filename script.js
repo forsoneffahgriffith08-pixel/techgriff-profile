@@ -76,10 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    navLinks.addEventListener("click", event => {
-      event.stopPropagation();
-    });
-
     document.addEventListener("click", event => {
       const clickedInsideMenu =
         navLinks.contains(event.target) ||
