@@ -701,4 +701,19 @@ button {
     margin-bottom: 22px;
   }
 }
+.more-about-container {
+  display: flex;
+  justify-content: center;
+  padding: 25px 0 35px;
+  text-align: center;
+}
 
+.more-about-container .btn {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .more-about-container {
+    padding: 20px 0 25px;
+  }
+}
