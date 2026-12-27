@@ -711,11 +711,11 @@ button {
 
 .more-about-container .btn {
   display: inline-block;
-  margin-bottom: 0;
+  margin-bottom: 2px;
 }
 
 @media (max-width: 600px) {
   .more-about-container {
-    margin-top: 6px;
+    margin-top: 4px;
   }
 }
