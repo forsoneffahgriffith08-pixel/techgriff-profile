@@ -704,19 +704,18 @@ button {
 .more-about-container {
   display: flex;
   justify-content: center;
-  padding: 0 0 0;
-  margin-top: 25px;
-  margin-bottom: 0;
+  padding: 0;
+  margin: 12px 0 0;
   text-align: center;
 }
 
 .more-about-container .btn {
   display: inline-block;
+  margin-bottom: 0;
 }
 
 @media (max-width: 600px) {
   .more-about-container {
-    margin-top: 20px;
-    padding: 0;
+    margin-top: 12px;
   }
 }
