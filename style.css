@@ -61,7 +61,7 @@ button {
 }
 
 .container {
-  width: min(1100px, 88%);
+  width: min(1100px, 94%);
   margin: auto;
 }
 
@@ -79,7 +79,7 @@ button {
 }
 
 .navbar {
-  min-height: 30px;
+  min-height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,12 +92,13 @@ button {
   justify-content: flex-start;
   flex-shrink: 0;
   margin-right: auto;
+  margin-left: -5px;
 }
 
 .logo img {
   display: block;
-  width: 305px;
-  max-height: 140px;
+  width: 210px;
+  max-height: 65px;
   height: auto;
   object-fit: contain;
 }
@@ -685,13 +686,17 @@ a:focus-visible {
   }
 
   .navbar {
-    min-height: 65px;
+    min-height: 58px;
     gap: 8px;
   }
 
+  .logo {
+    margin-left: -5px;
+  }
+
   .logo img {
-    width: 165px;
-    max-height: 55px;
+    width: 210px;
+    max-height: 52px;
   }
 
   .theme-toggle {
