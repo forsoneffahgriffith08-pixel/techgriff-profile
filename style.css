@@ -79,7 +79,7 @@ button {
 }
 
 .navbar {
-  min-height: 72px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,8 +96,8 @@ button {
 
 .logo img {
   display: block;
-  width: 195px;
-  max-height: 65px;
+  width: 215px;
+  max-height: 70px;
   height: auto;
   object-fit: contain;
 }
