@@ -91,12 +91,12 @@ button {
   align-items: center;
   justify-content: flex-start;
   flex-shrink: 0;
-  margin-right: 300px;
+  margin-right: 500px;
 }
 
 .logo img {
   display: block;
-  width: 512px;
+  width: 600px;
   max-height: 512px;
   height: auto;
   object-fit: contain;
