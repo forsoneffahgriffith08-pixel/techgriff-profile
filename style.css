@@ -174,8 +174,8 @@ a:focus-visible {
   padding: 35px 7% 25px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 60px;
+  justify-content: space-between;
+  gap: 40px;
   background: radial-gradient(
     circle at 75% 35%,
     var(--hero-glow),
@@ -184,6 +184,8 @@ a:focus-visible {
 }
 
 .hero-content {
+  flex: 1;
+  min-width: 0;
   max-width: 720px;
 }
 
@@ -254,7 +256,20 @@ a:focus-visible {
 }
 
 .hero-decoration {
-  flex-shrink: 0;
+  flex: 0 1 38%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-logo {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px var(--hero-glow));
 }
 
 .tech-circle {
@@ -461,7 +476,7 @@ a:focus-visible {
 .project-top {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 20px;
 }
 
@@ -474,6 +489,33 @@ a:focus-visible {
   border-radius: 10px;
   background: var(--surface-light);
   border: 1px solid var(--border);
+}
+
+.project-heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.project-name {
+  color: var(--gold);
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-category {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+  opacity: 0.65;
 }
 
 .project-label {
@@ -610,7 +652,11 @@ a:focus-visible {
   }
 
   .hero-decoration {
-    display: none;
+    display: flex;
+  }
+
+  .hero-logo {
+    width: min(100%, 280px);
   }
 
   .nav-links {
@@ -722,7 +768,23 @@ a:focus-visible {
   .hero {
     min-height: auto;
     padding: 35px 5% 25px;
+    flex-direction: column;
+    gap: 20px;
     text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-decoration {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-logo {
+    width: min(68vw, 230px);
   }
 
   .hero h1 {
@@ -739,15 +801,37 @@ a:focus-visible {
   }
 
   .home-navigation {
-    grid-template-columns: 1fr;
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     padding-top: 5px;
     padding-bottom: 25px;
   }
 
   .home-nav-card {
-    min-height: 175px;
-    padding: 22px;
+    min-height: 155px;
+    padding: 15px;
+  }
+
+  .home-nav-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .home-nav-title {
+    font-size: 16px;
+  }
+
+  .home-nav-description {
+    font-size: 11px;
+    padding-right: 8px;
+  }
+
+  .home-nav-arrow {
+    right: 12px;
+    bottom: 10px;
+    font-size: 18px;
   }
 
   .more-about-container {
