@@ -91,13 +91,13 @@ button {
   align-items: center;
   justify-content: flex-start;
   flex-shrink: 0;
-  margin-right: 500px;
+  margin-right: auto;
 }
 
 .logo img {
   display: block;
-  width: 600px;
-  max-height: 512px;
+  width: 195px;
+  max-height: 65px;
   height: auto;
   object-fit: contain;
 }
