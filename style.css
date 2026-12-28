@@ -79,11 +79,11 @@ button {
 }
 
 .navbar {
-  min-height: 62px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .logo {
@@ -96,8 +96,8 @@ button {
 
 .logo img {
   display: block;
-  width: 235px;
-  max-height: 80px;
+  width: 255px;
+  max-height: 90px;
   height: auto;
   object-fit: contain;
 }
