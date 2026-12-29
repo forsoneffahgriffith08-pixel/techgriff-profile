@@ -92,14 +92,14 @@ button {
   justify-content: flex-start;
   flex-shrink: 0;
   margin-right: auto;
-  margin-left: -20px;
+  margin-left: -50px;
 }
 
 .logo img {
   display: block;
   width: 210px;
   max-height: 70px;
-  height: auto;
+  height: 68px;
   object-fit: contain;
 }
 
