@@ -8,15 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeIcon = document.getElementById("themeIcon");
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  const THEME_KEY = "techgriff_theme";
-
-  const assistantPanel = document.getElementById("assistantPanel");
   const assistantLauncher = document.getElementById("assistantLauncher");
-  const assistantClose = document.getElementById("assistantClose");
   const assistantForm = document.getElementById("assistantForm");
   const assistantInput = document.getElementById("assistantInput");
   const assistantMessages = document.getElementById("assistantMessages");
   const assistantSuggestions = document.getElementById("assistantSuggestions");
+
+  const THEME_KEY = "techgriff_theme";
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
@@ -196,38 +194,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   openTabFromURL();
 
+  if (assistantLauncher) {
+    assistantLauncher.addEventListener("click", () => {
+      openTab("assistant");
+    });
+  }
+
   if (
-    assistantPanel &&
-    assistantLauncher &&
-    assistantClose &&
     assistantForm &&
     assistantInput &&
     assistantMessages
   ) {
-    function openAssistant() {
-      assistantPanel.hidden = false;
-      assistantPanel.setAttribute("aria-hidden", "false");
-      assistantLauncher.setAttribute("aria-expanded", "true");
-
-      window.setTimeout(() => {
-        assistantInput.focus();
-      }, 50);
-    }
-
-    function closeAssistant() {
-      assistantPanel.hidden = true;
-      assistantPanel.setAttribute("aria-hidden", "true");
-      assistantLauncher.setAttribute("aria-expanded", "false");
-      assistantLauncher.focus();
-    }
-
     function scrollMessagesToBottom() {
       assistantMessages.scrollTop = assistantMessages.scrollHeight;
     }
 
     function addMessage(text, sender) {
       const message = document.createElement("div");
-      message.className = `assistant-message ${sender}-message`;
+      message.className = `assistant-message assistant-message-${sender}`;
 
       const paragraph = document.createElement("p");
       paragraph.textContent = text;
@@ -241,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function resetInputHeight() {
       assistantInput.style.height = "auto";
       assistantInput.style.height =
-        `${Math.min(assistantInput.scrollHeight, 100)}px`;
+        `${Math.min(assistantInput.scrollHeight, 110)}px`;
     }
 
     function sendMessage(messageText) {
@@ -265,16 +249,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       assistantInput.focus();
     }
-
-    assistantLauncher.addEventListener("click", () => {
-      if (assistantPanel.hidden) {
-        openAssistant();
-      } else {
-        closeAssistant();
-      }
-    });
-
-    assistantClose.addEventListener("click", closeAssistant);
 
     assistantForm.addEventListener("submit", event => {
       event.preventDefault();
@@ -303,11 +277,5 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       );
     }
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !assistantPanel.hidden) {
-        closeAssistant();
-      }
-    });
   }
 });
