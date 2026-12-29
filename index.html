@@ -485,6 +485,131 @@
 
   </main>
 
+  <div class="assistant-widget" id="assistantWidget">
+
+    <section
+      class="assistant-panel"
+      id="assistantPanel"
+      aria-label="Tech Griff Assistant chat"
+      aria-hidden="true"
+      hidden
+    >
+
+      <div class="assistant-header">
+
+        <div class="assistant-heading">
+          <div class="assistant-avatar" aria-hidden="true">TG</div>
+
+          <div class="assistant-heading-text">
+            <h2>Tech Griff Assistant</h2>
+            <span class="assistant-status">Your digital guide</span>
+          </div>
+        </div>
+
+        <button
+          class="assistant-close"
+          id="assistantClose"
+          type="button"
+          aria-label="Close assistant"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <div
+        class="assistant-messages"
+        id="assistantMessages"
+        aria-live="polite"
+        aria-relevant="additions"
+        role="log"
+      >
+
+        <div class="assistant-message assistant-message-bot">
+          <p>Welcome to Tech Griff's Digital Space!</p>
+
+          <p>
+            Hello! I'm Tech Griff Assistant, your AI guide to
+            Griffith Effah Forson, popularly known as Gabby Griffith
+            or Tech Griff.
+          </p>
+
+          <p>
+            I'm here to help you explore Tech Griff's background,
+            development journey, projects, skills and interests.
+          </p>
+
+          <p>What would you like to know about Tech Griff?</p>
+        </div>
+
+      </div>
+
+      <div class="assistant-suggestions" id="assistantSuggestions">
+
+        <button type="button" data-question="Who is Tech Griff?">
+          Who is Tech Griff?
+        </button>
+
+        <button type="button" data-question="What projects has he developed?">
+          His projects
+        </button>
+
+        <button type="button" data-question="What technologies does he work with?">
+          Technologies
+        </button>
+
+        <button type="button" data-question="Tell me about his development journey.">
+          Development journey
+        </button>
+
+      </div>
+
+      <form class="assistant-form" id="assistantForm">
+
+        <label class="visually-hidden" for="assistantInput">
+          Ask Tech Griff Assistant a question
+        </label>
+
+        <textarea
+          id="assistantInput"
+          name="message"
+          rows="1"
+          maxlength="2000"
+          placeholder="Ask anything about Tech Griff..."
+          required
+        ></textarea>
+
+        <button
+          class="assistant-send"
+          id="assistantSend"
+          type="submit"
+          aria-label="Send message"
+        >
+          <span aria-hidden="true">➤</span>
+        </button>
+
+      </form>
+
+      <p class="assistant-disclaimer">
+        AI-generated responses may occasionally be inaccurate.
+      </p>
+
+    </section>
+
+    <button
+      class="assistant-launcher"
+      id="assistantLauncher"
+      type="button"
+      aria-label="Open Tech Griff Assistant"
+      aria-expanded="false"
+      aria-controls="assistantPanel"
+    >
+      <span class="assistant-launcher-icon" aria-hidden="true">TG</span>
+      <span class="assistant-launcher-label">Ask Tech Griff Assistant</span>
+    </button>
+
+  </div>
+
   <footer class="footer">
     © <span id="currentYear">2026</span> Griffith Effah Forson
   </footer>
