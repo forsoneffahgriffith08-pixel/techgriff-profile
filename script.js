@@ -1,281 +1,198 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-  const navItems = document.querySelectorAll(".nav-links a");
-  const panels = document.querySelectorAll(".tab-panel");
-  const currentYear = document.getElementById("currentYear");
-  const themeToggle = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
-  const themeColor = document.querySelector('meta[name="theme-color"]');
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const navItems = document.querySelectorAll(".nav-links a");
+const panels = document.querySelectorAll(".tab-panel");
+const currentYear = document.getElementById("currentYear");
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  const assistantLauncher = document.getElementById("assistantLauncher");
-  const assistantForm = document.getElementById("assistantForm");
-  const assistantInput = document.getElementById("assistantInput");
-  const assistantMessages = document.getElementById("assistantMessages");
-  const assistantSuggestions = document.getElementById("assistantSuggestions");
+const THEME_KEY = "techgriff_theme";
 
-  const THEME_KEY = "techgriff_theme";
+if (currentYear) {
+currentYear.textContent = new Date().getFullYear();
+}
 
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-  }
+function applyTheme(theme, savePreference = true) {
+const selectedTheme = theme === "light" ? "light" : "dark";
 
-  function applyTheme(theme, savePreference = true) {
-    const selectedTheme = theme === "light" ? "light" : "dark";
+document.documentElement.setAttribute("data-theme", selectedTheme);
 
-    document.documentElement.setAttribute("data-theme", selectedTheme);
+if (themeIcon) {
+themeIcon.textContent = selectedTheme === "dark" ? "☀" : "☾";
+}
 
-    if (themeIcon) {
-      themeIcon.textContent = selectedTheme === "dark" ? "☀" : "☾";
-    }
+if (themeToggle) {
+const nextTheme = selectedTheme === "dark" ? "light" : "dark";
+const label = Switch to ${nextTheme} theme;
 
-    if (themeToggle) {
-      const nextTheme = selectedTheme === "dark" ? "light" : "dark";
-      const label = `Switch to ${nextTheme} theme`;
+themeToggle.setAttribute("aria-label", label);
+themeToggle.setAttribute("title", label);
+}
 
-      themeToggle.setAttribute("aria-label", label);
-      themeToggle.setAttribute("title", label);
-    }
+if (themeColor) {
+themeColor.setAttribute(
+"content",
+selectedTheme === "dark" ? "#0b0d12" : "#f5f6f8"
+);
+}
 
-    if (themeColor) {
-      themeColor.setAttribute(
-        "content",
-        selectedTheme === "dark" ? "#0b0d12" : "#f5f6f8"
-      );
-    }
+if (savePreference) {
+try {
+localStorage.setItem(THEME_KEY, selectedTheme);
+} catch (error) {
+return;
+}
+}
 
-    if (savePreference) {
-      try {
-        localStorage.setItem(THEME_KEY, selectedTheme);
-      } catch (error) {
-        console.warn("Theme preference could not be saved.");
-      }
-    }
-  }
+}
 
-  let savedTheme = "dark";
+let savedTheme = "dark";
 
-  try {
-    const storedTheme = localStorage.getItem(THEME_KEY);
+try {
+const storedTheme = localStorage.getItem(THEME_KEY);
 
-    if (storedTheme === "light" || storedTheme === "dark") {
-      savedTheme = storedTheme;
-    }
-  } catch (error) {
-    savedTheme = "dark";
-  }
+if (storedTheme === "light" || storedTheme === "dark") {
+savedTheme = storedTheme;
+}
 
-  applyTheme(savedTheme, false);
+} catch (error) {
+savedTheme = "dark";
+}
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const currentTheme =
-        document.documentElement.getAttribute("data-theme") || "dark";
+applyTheme(savedTheme, false);
 
-      applyTheme(currentTheme === "dark" ? "light" : "dark");
-    });
-  }
+if (themeToggle) {
+themeToggle.addEventListener("click", () => {
+const currentTheme =
+document.documentElement.getAttribute("data-theme") || "dark";
 
-  function closeMenu() {
-    if (!menuToggle || !navLinks) return;
+applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
 
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
-  }
+}
 
-  function openTab(tabId, updateURL = true) {
-    const selectedPanel = document.getElementById(tabId);
+function closeMenu() {
+if (!menuToggle || !navLinks) return;
 
-    if (
-      !selectedPanel ||
-      !selectedPanel.classList.contains("tab-panel")
-    ) {
-      return;
-    }
+navLinks.classList.remove("open");
+menuToggle.setAttribute("aria-expanded", "false");
+menuToggle.setAttribute("aria-label", "Open navigation");
 
-    panels.forEach(panel => {
-      const isSelected = panel.id === tabId;
+}
 
-      panel.hidden = !isSelected;
-      panel.setAttribute("aria-hidden", String(!isSelected));
-    });
+function openTab(tabId, updateURL = true) {
+const selectedPanel = document.getElementById(tabId);
 
-    navItems.forEach(link => {
-      const isActive = link.getAttribute("href") === `#${tabId}`;
+if (
+!selectedPanel ||
+!selectedPanel.classList.contains("tab-panel")
+) {
+return;
+}
 
-      link.classList.toggle("active", isActive);
+panels.forEach(panel => {
+const isSelected = panel.id === tabId;
 
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
+panel.hidden = !isSelected;
+panel.setAttribute("aria-hidden", String(!isSelected));
+});
 
-    if (updateURL) {
-      const newHash = `#${tabId}`;
+navItems.forEach(link => {
+const isActive = link.getAttribute("href") === #${tabId};
 
-      if (window.location.hash !== newHash) {
-        window.history.pushState(null, "", newHash);
-      }
-    }
+link.classList.toggle("active", isActive);
 
-    closeMenu();
+if (isActive) {
+link.setAttribute("aria-current", "page");
+} else {
+link.removeAttribute("aria-current");
+}
+});
 
-    window.scrollTo({
-      top: 0,
-      behavior: "auto"
-    });
-  }
+if (updateURL) {
+const newHash = #${tabId};
 
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", event => {
-      event.stopPropagation();
+if (window.location.hash !== newHash) {
+window.history.pushState(null, "", newHash);
+}
+}
 
-      const isOpen = navLinks.classList.toggle("open");
+closeMenu();
 
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-    });
+window.scrollTo({
+top: 0,
+behavior: "auto"
+});
 
-    document.addEventListener("click", event => {
-      const clickedInsideMenu =
-        navLinks.contains(event.target) ||
-        menuToggle.contains(event.target);
+}
 
-      if (!clickedInsideMenu) {
-        closeMenu();
-      }
-    });
+if (menuToggle && navLinks) {
+menuToggle.addEventListener("click", event => {
+event.stopPropagation();
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  }
+const isOpen = navLinks.classList.toggle("open");
 
-  document.addEventListener("click", event => {
-    const link = event.target.closest('a[href^="#"]');
+menuToggle.setAttribute("aria-expanded", String(isOpen));
+menuToggle.setAttribute(
+"aria-label",
+isOpen ? "Close navigation" : "Open navigation"
+);
+});
 
-    if (!link) return;
+document.addEventListener("click", event => {
+const clickedInsideMenu =
+navLinks.contains(event.target) ||
+menuToggle.contains(event.target);
 
-    const tabId = link.getAttribute("href").slice(1);
-    const targetPanel = document.getElementById(tabId);
+if (!clickedInsideMenu) {
+closeMenu();
+}
+});
 
-    if (
-      targetPanel &&
-      targetPanel.classList.contains("tab-panel")
-    ) {
-      event.preventDefault();
-      openTab(tabId);
-    }
-  });
+document.addEventListener("keydown", event => {
+if (event.key === "Escape") {
+closeMenu();
+}
+});
 
-  function openTabFromURL() {
-    const tabId = window.location.hash.slice(1);
+}
 
-    if (
-      tabId &&
-      document.getElementById(tabId)?.classList.contains("tab-panel")
-    ) {
-      openTab(tabId, false);
-    } else {
-      openTab("home", false);
-    }
-  }
+document.addEventListener("click", event => {
+const link = event.target.closest('a[href^="#"]');
 
-  window.addEventListener("popstate", openTabFromURL);
-  window.addEventListener("hashchange", openTabFromURL);
+if (!link) return;
 
-  openTabFromURL();
+const tabId = link.getAttribute("href").slice(1);
+const targetPanel = document.getElementById(tabId);
 
-  if (assistantLauncher) {
-    assistantLauncher.addEventListener("click", () => {
-      openTab("assistant");
-    });
-  }
+if (
+targetPanel &&
+targetPanel.classList.contains("tab-panel")
+) {
+event.preventDefault();
+openTab(tabId);
+}
 
-  if (
-    assistantForm &&
-    assistantInput &&
-    assistantMessages
-  ) {
-    function scrollMessagesToBottom() {
-      assistantMessages.scrollTop = assistantMessages.scrollHeight;
-    }
+});
 
-    function addMessage(text, sender) {
-      const message = document.createElement("div");
-      message.className = `assistant-message assistant-message-${sender}`;
+function openTabFromURL() {
+const tabId = window.location.hash.slice(1);
 
-      const paragraph = document.createElement("p");
-      paragraph.textContent = text;
+if (
+tabId &&
+document.getElementById(tabId)?.classList.contains("tab-panel")
+) {
+openTab(tabId, false);
+} else {
+openTab("home", false);
+}
 
-      message.appendChild(paragraph);
-      assistantMessages.appendChild(message);
+}
 
-      scrollMessagesToBottom();
-    }
+window.addEventListener("popstate", openTabFromURL);
+window.addEventListener("hashchange", openTabFromURL);
 
-    function resetInputHeight() {
-      assistantInput.style.height = "auto";
-      assistantInput.style.height =
-        `${Math.min(assistantInput.scrollHeight, 110)}px`;
-    }
-
-    function sendMessage(messageText) {
-      const message = messageText.trim();
-
-      if (!message) return;
-
-      addMessage(message, "user");
-
-      assistantInput.value = "";
-      resetInputHeight();
-
-      if (assistantSuggestions) {
-        assistantSuggestions.hidden = true;
-      }
-
-      addMessage(
-        "The AI connection is not active yet. The chat interface is ready, and the AI backend will be connected in the next development stage.",
-        "bot"
-      );
-
-      assistantInput.focus();
-    }
-
-    assistantForm.addEventListener("submit", event => {
-      event.preventDefault();
-      sendMessage(assistantInput.value);
-    });
-
-    assistantInput.addEventListener("input", resetInputHeight);
-
-    assistantInput.addEventListener("keydown", event => {
-      if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        assistantForm.requestSubmit();
-      }
-    });
-
-    if (assistantSuggestions) {
-      assistantSuggestions.querySelectorAll("[data-question]").forEach(
-        button => {
-          button.addEventListener("click", () => {
-            const question = button.getAttribute("data-question");
-
-            if (question) {
-              sendMessage(question);
-            }
-          });
-        }
-      );
-    }
-  }
+openTabFromURL();
 });
