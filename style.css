@@ -686,18 +686,32 @@ a:focus-visible {
   }
 
   .navbar {
-    min-height: 58px;
+    position: relative;
+    min-height: 68px;
+    justify-content: flex-end;
     gap: 8px;
   }
 
   .logo {
-    margin-left: -15px;
+    position: absolute;
+    left: -5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: min(240px, calc(100vw - 100px));
+    margin: 0;
+    z-index: 2;
   }
 
   .logo img {
-    width: 240px;
-    max-height: 52px;
-    height: 52px;
+    display: block;
+    width: 100%;
+    height: 58px;
+    max-height: 58px;
+    object-fit: contain;
+    object-position: left center;
   }
 
   .theme-toggle {
@@ -705,6 +719,8 @@ a:focus-visible {
     height: 32px;
     margin-left: auto;
     font-size: 15px;
+    flex-shrink: 0;
+    z-index: 3;
   }
 
   .menu-toggle {
@@ -713,6 +729,8 @@ a:focus-visible {
     height: 32px;
     padding: 6px;
     border-radius: 5px;
+    flex-shrink: 0;
+    z-index: 3;
   }
 
   .menu-toggle span {
@@ -784,9 +802,9 @@ a:focus-visible {
 
   .hero {
     min-height: auto;
-    padding: 35px 5% 25px;
+    padding: 25px 5% 18px;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
     text-align: center;
   }
 
@@ -794,27 +812,47 @@ a:focus-visible {
     width: 100%;
   }
 
+  .eyebrow {
+    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 42px);
+    margin-bottom: 12px;
+  }
+
+  .hero h2 {
+    font-size: clamp(17px, 4.5vw, 21px);
+  }
+
+  .alias {
+    margin-top: 7px;
+  }
+
+  .hero-description {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .hero-text {
+    margin-top: 8px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
   .hero-decoration {
     display: flex;
     width: 100%;
     justify-content: center;
+    margin-top: 2px;
   }
 
   .hero-logo {
-    width: min(68vw, 230px);
-  }
-
-  .hero h1 {
-    font-size: clamp(34px, 10vw, 48px);
-  }
-
-  .hero-description {
-    font-size: 17px;
-  }
-
-  .hero-text {
-    margin-left: auto;
-    margin-right: auto;
+    width: min(58vw, 190px);
   }
 
   .home-navigation {
@@ -907,84 +945,5 @@ a:focus-visible {
   *::after {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .navbar {
-    position: relative;
-    min-height: 68px;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  .logo {
-    position: absolute;
-    left: 0;
-    margin: 0;
-    margin-right: 0;
-    width: 260px;
-    z-index: 2;
-  }
-
-  .logo img {
-    width: 260px;
-    height: 64px;
-    max-height: 64px;
-    object-fit: contain;
-  }
-
-  .theme-toggle {
-    margin-left: auto;
-    flex-shrink: 0;
-    z-index: 3;
-  }
-
-  .menu-toggle {
-    flex-shrink: 0;
-    z-index: 3;
-  }
-
-  .hero {
-    padding: 25px 5% 18px;
-    gap: 12px;
-  }
-
-  .eyebrow {
-    margin-bottom: 12px;
-    font-size: 10px;
-    letter-spacing: 2.5px;
-  }
-
-  .hero h1 {
-    font-size: clamp(32px, 9vw, 42px);
-    margin-bottom: 12px;
-  }
-
-  .hero h2 {
-    font-size: clamp(17px, 4.5vw, 21px);
-  }
-
-  .alias {
-    margin-top: 7px;
-  }
-
-  .hero-description {
-    margin-top: 16px;
-    font-size: 16px;
-  }
-
-  .hero-text {
-    margin-top: 8px;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .hero-decoration {
-    margin-top: 2px;
-  }
-
-  .hero-logo {
-    width: min(58vw, 190px);
   }
 }
