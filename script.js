@@ -2,9 +2,14 @@
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
+  const navItems = document.querySelectorAll(".nav-links a");
+  const panels = document.querySelectorAll(".tab-panel");
+  const currentYear = document.getElementById("currentYear");
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
-  const currentYear = document.getElementById("currentYear");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const THEME_KEY = "techgriff_theme";
 
   const assistantPanel = document.getElementById("assistantPanel");
   const assistantLauncher = document.getElementById("assistantLauncher");
@@ -13,145 +18,184 @@ document.addEventListener("DOMContentLoaded", () => {
   const assistantInput = document.getElementById("assistantInput");
   const assistantMessages = document.getElementById("assistantMessages");
   const assistantSuggestions = document.getElementById("assistantSuggestions");
-  const assistantSend = document.getElementById("assistantSend");
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
 
-  function closeMenu() {
-    if (!menuToggle || !navLinks) return;
+  function applyTheme(theme, savePreference = true) {
+    const selectedTheme = theme === "light" ? "light" : "dark";
 
-    menuToggle.classList.remove("active");
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-  }
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", (event) => {
-      event.stopPropagation();
-
-      const isOpen = navLinks.classList.toggle("active");
-
-      menuToggle.classList.toggle("active", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("click", (event) => {
-      if (
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-  }
-
-  window.openTab = function (tabName) {
-    const tabContents = document.querySelectorAll(".tab-content");
-    const navItems = document.querySelectorAll(".nav-link");
-
-    tabContents.forEach((tab) => {
-      tab.classList.remove("active");
-    });
-
-    navItems.forEach((item) => {
-      item.classList.remove("active");
-    });
-
-    const selectedTab = document.getElementById(tabName);
-
-    if (selectedTab) {
-      selectedTab.classList.add("active");
-    }
-
-    const selectedNav = document.querySelector(
-      `.nav-link[data-tab="${tabName}"]`
-    );
-
-    if (selectedNav) {
-      selectedNav.classList.add("active");
-    }
-
-    if (history.replaceState) {
-      history.replaceState(null, "", `#${tabName}`);
-    }
-
-    closeMenu();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  function activateTabFromHash() {
-    const tabName = window.location.hash.replace("#", "");
-
-    if (tabName && document.getElementById(tabName)) {
-      const tabContents = document.querySelectorAll(".tab-content");
-      const navItems = document.querySelectorAll(".nav-link");
-
-      tabContents.forEach((tab) => tab.classList.remove("active"));
-      navItems.forEach((item) => item.classList.remove("active"));
-
-      document.getElementById(tabName).classList.add("active");
-
-      const selectedNav = document.querySelector(
-        `.nav-link[data-tab="${tabName}"]`
-      );
-
-      if (selectedNav) {
-        selectedNav.classList.add("active");
-      }
-    }
-  }
-
-  window.addEventListener("hashchange", activateTabFromHash);
-  window.addEventListener("popstate", activateTabFromHash);
-
-  const savedTheme = localStorage.getItem("techgriff_theme");
-
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-theme", selectedTheme);
 
     if (themeIcon) {
-      themeIcon.textContent = theme === "light" ? "☀" : "☾";
+      themeIcon.textContent = selectedTheme === "dark" ? "☀" : "☾";
     }
 
     if (themeToggle) {
-      themeToggle.setAttribute(
-        "aria-label",
-        theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+      const nextTheme = selectedTheme === "dark" ? "light" : "dark";
+      const label = `Switch to ${nextTheme} theme`;
+
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("title", label);
+    }
+
+    if (themeColor) {
+      themeColor.setAttribute(
+        "content",
+        selectedTheme === "dark" ? "#0b0d12" : "#f5f6f8"
       );
     }
 
-    const themeMeta = document.querySelector(
-      'meta[name="theme-color"]'
-    );
-
-    if (themeMeta) {
-      themeMeta.setAttribute(
-        "content",
-        theme === "light" ? "#f5f6f8" : "#0b0d12"
-      );
+    if (savePreference) {
+      try {
+        localStorage.setItem(THEME_KEY, selectedTheme);
+      } catch (error) {
+        console.warn("Theme preference could not be saved.");
+      }
     }
   }
 
-  applyTheme(savedTheme || "dark");
+  let savedTheme = "dark";
+
+  try {
+    const storedTheme = localStorage.getItem(THEME_KEY);
+
+    if (storedTheme === "light" || storedTheme === "dark") {
+      savedTheme = storedTheme;
+    }
+  } catch (error) {
+    savedTheme = "dark";
+  }
+
+  applyTheme(savedTheme, false);
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       const currentTheme =
         document.documentElement.getAttribute("data-theme") || "dark";
 
-      const newTheme =
-        currentTheme === "dark" ? "light" : "dark";
-
-      applyTheme(newTheme);
-      localStorage.setItem("techgriff_theme", newTheme);
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
     });
   }
+
+  function closeMenu() {
+    if (!menuToggle || !navLinks) return;
+
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  }
+
+  function openTab(tabId, updateURL = true) {
+    const selectedPanel = document.getElementById(tabId);
+
+    if (
+      !selectedPanel ||
+      !selectedPanel.classList.contains("tab-panel")
+    ) {
+      return;
+    }
+
+    panels.forEach(panel => {
+      const isSelected = panel.id === tabId;
+
+      panel.hidden = !isSelected;
+      panel.setAttribute("aria-hidden", String(!isSelected));
+    });
+
+    navItems.forEach(link => {
+      const isActive = link.getAttribute("href") === `#${tabId}`;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    if (updateURL) {
+      const newHash = `#${tabId}`;
+
+      if (window.location.hash !== newHash) {
+        window.history.pushState(null, "", newHash);
+      }
+    }
+
+    closeMenu();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "auto"
+    });
+  }
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+    });
+
+    document.addEventListener("click", event => {
+      const clickedInsideMenu =
+        navLinks.contains(event.target) ||
+        menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    const tabId = link.getAttribute("href").slice(1);
+    const targetPanel = document.getElementById(tabId);
+
+    if (
+      targetPanel &&
+      targetPanel.classList.contains("tab-panel")
+    ) {
+      event.preventDefault();
+      openTab(tabId);
+    }
+  });
+
+  function openTabFromURL() {
+    const tabId = window.location.hash.slice(1);
+
+    if (
+      tabId &&
+      document.getElementById(tabId)?.classList.contains("tab-panel")
+    ) {
+      openTab(tabId, false);
+    } else {
+      openTab("home", false);
+    }
+  }
+
+  window.addEventListener("popstate", openTabFromURL);
+  window.addEventListener("hashchange", openTabFromURL);
+
+  openTabFromURL();
 
   if (
     assistantPanel &&
@@ -195,13 +239,6 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollMessagesToBottom();
     }
 
-    function showConnectionNotice() {
-      addMessage(
-        "The AI connection is not active yet. The chat interface is ready, and the AI backend will be connected in the next development stage.",
-        "bot"
-      );
-    }
-
     function resetInputHeight() {
       assistantInput.style.height = "auto";
       assistantInput.style.height =
@@ -222,7 +259,11 @@ document.addEventListener("DOMContentLoaded", () => {
         assistantSuggestions.hidden = true;
       }
 
-      showConnectionNotice();
+      addMessage(
+        "The AI connection is not active yet. The chat interface is ready, and the AI backend will be connected in the next development stage.",
+        "bot"
+      );
+
       assistantInput.focus();
     }
 
@@ -236,14 +277,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     assistantClose.addEventListener("click", closeAssistant);
 
-    assistantForm.addEventListener("submit", (event) => {
+    assistantForm.addEventListener("submit", event => {
       event.preventDefault();
       sendMessage(assistantInput.value);
     });
 
     assistantInput.addEventListener("input", resetInputHeight);
 
-    assistantInput.addEventListener("keydown", (event) => {
+    assistantInput.addEventListener("keydown", event => {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         assistantForm.requestSubmit();
@@ -252,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (assistantSuggestions) {
       assistantSuggestions.querySelectorAll("[data-question]").forEach(
-        (button) => {
+        button => {
           button.addEventListener("click", () => {
             const question = button.getAttribute("data-question");
 
@@ -264,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", event => {
       if (event.key === "Escape" && !assistantPanel.hidden) {
         closeAssistant();
       }
