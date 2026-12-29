@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,6 +80,7 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="#assistant">Assistant</a></li>
       </ul>
 
       <button
@@ -138,11 +140,7 @@
         </div>
 
         <div class="hero-decoration" aria-hidden="true">
-          <img
-            src="images/logo.png"
-            alt=""
-            class="hero-logo"
-          >
+          <img src="images/logo.png" alt="" class="hero-logo">
         </div>
 
       </div>
@@ -280,12 +278,7 @@
         <article class="card project-card">
 
           <div class="project-top">
-            <img
-              src="images/gabmini-logo.png.png"
-              alt="Gabmini AI logo"
-              class="project-logo"
-              loading="lazy"
-            >
+            <img src="images/gabmini-logo.png.png" alt="Gabmini AI logo" class="project-logo" loading="lazy">
 
             <div class="project-title-group">
               <h3 class="project-name">Gabmini AI</h3>
@@ -308,12 +301,7 @@
         <article class="card project-card">
 
           <div class="project-top">
-            <img
-              src="images/griffcalc-logo.png.png"
-              alt="GriffCalc logo"
-              class="project-logo"
-              loading="lazy"
-            >
+            <img src="images/griffcalc-logo.png.png" alt="GriffCalc logo" class="project-logo" loading="lazy">
 
             <div class="project-title-group">
               <h3 class="project-name">GriffCalc</h3>
@@ -336,12 +324,7 @@
         <article class="card project-card">
 
           <div class="project-top">
-            <img
-              src="images/zerotrust-logo.png.png"
-              alt="Zero Trust logo"
-              class="project-logo"
-              loading="lazy"
-            >
+            <img src="images/zerotrust-logo.png.png" alt="Zero Trust logo" class="project-logo" loading="lazy">
 
             <div class="project-title-group">
               <h3 class="project-name">Zero Trust</h3>
@@ -441,37 +424,17 @@
           <div class="contact-links">
 
             <a href="mailto:forsoneffahgriffith08@gmail.com" class="contact-link">
-              <img
-                src="images/gmail.svg.png"
-                alt=""
-                class="contact-icon"
-                loading="lazy"
-              >
+              <img src="images/gmail.svg.png" alt="" class="contact-icon" loading="lazy">
               <span>Email: forsoneffahgriffith08@gmail.com</span>
             </a>
 
             <a href="https://www.tiktok.com/@tech_griff" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <img
-                src="images/tiktok.svg.png"
-                alt=""
-                class="contact-icon"
-                loading="lazy"
-              >
+              <img src="images/tiktok.svg.png" alt="" class="contact-icon" loading="lazy">
               <span>TikTok: @tech_griff</span>
             </a>
 
-            <a
-              href="https://wa.me/233592406796?text=Hello%20Tech%20Griff!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20make%20an%20inquiry%20or%20discuss%20something%20with%20you."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-link"
-            >
-              <img
-                src="images/whatsapp.svg.png"
-                alt=""
-                class="contact-icon"
-                loading="lazy"
-              >
+            <a href="https://wa.me/233592406796?text=Hello%20Tech%20Griff!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20make%20an%20inquiry%20or%20discuss%20something%20with%20you." target="_blank" rel="noopener noreferrer" class="contact-link">
+              <img src="images/whatsapp.svg.png" alt="" class="contact-icon" loading="lazy">
               <span>WhatsApp: Chat with Tech_Griff</span>
             </a>
 
@@ -483,132 +446,117 @@
 
     </section>
 
-  </main>
+    <section class="section assistant-page tab-panel" id="assistant" aria-labelledby="assistantPageTitle" hidden>
 
-  <div class="assistant-widget" id="assistantWidget">
+      <div class="container assistant-page-container">
 
-    <section
-      class="assistant-panel"
-      id="assistantPanel"
-      aria-label="Tech Griff Assistant chat"
-      aria-hidden="true"
-      hidden
-    >
+        <div class="section-heading assistant-page-heading">
+          <span class="eyebrow">YOUR DIGITAL GUIDE</span>
+          <h2 id="assistantPageTitle">Tech Griff <span>Assistant</span></h2>
+          <p>Explore Tech Griff's portfolio or ask general technology questions.</p>
+        </div>
 
-      <div class="assistant-header">
+        <div class="assistant-chat">
 
-        <div class="assistant-heading">
-          <div class="assistant-avatar" aria-hidden="true">TG</div>
+          <div class="assistant-header">
 
-          <div class="assistant-heading-text">
-            <h2>Tech Griff Assistant</h2>
-            <span class="assistant-status">Your digital guide</span>
+            <div class="assistant-heading">
+              <div class="assistant-avatar" aria-hidden="true">TG</div>
+
+              <div class="assistant-heading-text">
+                <h3>Tech Griff Assistant</h3>
+                <span class="assistant-status">Your digital guide</span>
+              </div>
+            </div>
+
+            <span class="assistant-header-label">AI GUIDE</span>
+
           </div>
-        </div>
 
-        <button
-          class="assistant-close"
-          id="assistantClose"
-          type="button"
-          aria-label="Close assistant"
-        >
-          &times;
-        </button>
+          <div class="assistant-messages" id="assistantMessages" aria-live="polite" aria-relevant="additions" role="log">
 
-      </div>
+            <div class="assistant-message assistant-message-bot">
+              <p>Welcome to Tech Griff's Digital Space!</p>
 
-      <div
-        class="assistant-messages"
-        id="assistantMessages"
-        aria-live="polite"
-        aria-relevant="additions"
-        role="log"
-      >
+              <p>
+                Hello! I'm Tech Griff Assistant, your AI guide to
+                Griffith Effah Forson, popularly known as Gabby Griffith
+                or Tech Griff.
+              </p>
 
-        <div class="assistant-message assistant-message-bot">
-          <p>Welcome to Tech Griff's Digital Space!</p>
+              <p>
+                I'm here to help you explore Tech Griff's background,
+                development journey, projects, skills and interests.
+              </p>
 
-          <p>
-            Hello! I'm Tech Griff Assistant, your AI guide to
-            Griffith Effah Forson, popularly known as Gabby Griffith
-            or Tech Griff.
+              <p>What would you like to know about Tech Griff?</p>
+            </div>
+
+          </div>
+
+          <div class="assistant-suggestions" id="assistantSuggestions">
+
+            <button type="button" data-question="Who is Tech Griff?">
+              Who is Tech Griff?
+            </button>
+
+            <button type="button" data-question="What projects has he developed?">
+              His projects
+            </button>
+
+            <button type="button" data-question="What technologies does he work with?">
+              Technologies
+            </button>
+
+            <button type="button" data-question="Tell me about his development journey.">
+              Development journey
+            </button>
+
+          </div>
+
+          <form class="assistant-form" id="assistantForm">
+
+            <label class="visually-hidden" for="assistantInput">
+              Ask Tech Griff Assistant a question
+            </label>
+
+            <textarea
+              id="assistantInput"
+              name="message"
+              rows="1"
+              maxlength="2000"
+              placeholder="Ask anything about Tech Griff..."
+              required
+            ></textarea>
+
+            <button class="assistant-send" id="assistantSend" type="submit" aria-label="Send message">
+              <span aria-hidden="true">➤</span>
+            </button>
+
+          </form>
+
+          <p class="assistant-disclaimer">
+            AI-generated responses may occasionally be inaccurate.
           </p>
 
-          <p>
-            I'm here to help you explore Tech Griff's background,
-            development journey, projects, skills and interests.
-          </p>
-
-          <p>What would you like to know about Tech Griff?</p>
         </div>
 
       </div>
-
-      <div class="assistant-suggestions" id="assistantSuggestions">
-
-        <button type="button" data-question="Who is Tech Griff?">
-          Who is Tech Griff?
-        </button>
-
-        <button type="button" data-question="What projects has he developed?">
-          His projects
-        </button>
-
-        <button type="button" data-question="What technologies does he work with?">
-          Technologies
-        </button>
-
-        <button type="button" data-question="Tell me about his development journey.">
-          Development journey
-        </button>
-
-      </div>
-
-      <form class="assistant-form" id="assistantForm">
-
-        <label class="visually-hidden" for="assistantInput">
-          Ask Tech Griff Assistant a question
-        </label>
-
-        <textarea
-          id="assistantInput"
-          name="message"
-          rows="1"
-          maxlength="2000"
-          placeholder="Ask anything about Tech Griff..."
-          required
-        ></textarea>
-
-        <button
-          class="assistant-send"
-          id="assistantSend"
-          type="submit"
-          aria-label="Send message"
-        >
-          <span aria-hidden="true">➤</span>
-        </button>
-
-      </form>
-
-      <p class="assistant-disclaimer">
-        AI-generated responses may occasionally be inaccurate.
-      </p>
 
     </section>
 
-    <button
-      class="assistant-launcher"
-      id="assistantLauncher"
-      type="button"
-      aria-label="Open Tech Griff Assistant"
-      aria-expanded="false"
-      aria-controls="assistantPanel"
-    >
-      <span class="assistant-launcher-icon" aria-hidden="true">TG</span>
-      <span class="assistant-launcher-label">Ask Tech Griff Assistant</span>
-    </button>
+  </main>
 
-  </div>
+  <button
+    class="assistant-launcher"
+    id="assistantLauncher"
+    type="button"
+    aria-label="Open Tech Griff Assistant"
+    aria-controls="assistant"
+  >
+    <span class="assistant-launcher-icon" aria-hidden="true">TG</span>
+    <span class="assistant-launcher-label">Ask Tech Griff Assistant</span>
+  </button>
 
   <footer class="footer">
     © <span id="currentYear">2026</span> Griffith Effah Forson
