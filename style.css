@@ -98,9 +98,9 @@ button {
 
 .logo img {
   display: block;
-  width: 220px;
+  width: 200px;
   max-height: 50px;
-  height: 58px;
+  height: 50px;
   object-fit: contain;
 }
 
