@@ -92,7 +92,8 @@ button {
   justify-content: flex-start;
   flex-shrink: 0;
   margin-right: auto;
-  margin-left: -65px;
+  margin-left: -64px;
+  margin-top: 10px;
 }
 
 .logo img {
