@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const assistantLauncher = document.getElementById("assistantLauncher");
   const assistantView = document.getElementById("assistantView");
   const assistantBack = document.getElementById("assistantBack");
+  const assistantFrame = document.getElementById("assistantFrame");
 
   const THEME_KEY = "techgriff_theme";
   const ASSISTANT_STATE = "techGriffAssistantOpen";
@@ -171,6 +172,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (restoreFocus) {
         assistantLauncher.focus({ preventScroll: true });
       }
+    }
+
+    if (assistantFrame) {
+      assistantFrame.src = assistantFrame.src;
     }
   }
 
