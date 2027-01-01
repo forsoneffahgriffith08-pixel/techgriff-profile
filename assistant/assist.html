@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#0b0d12">
   <meta name="description" content="Meet Tech Griff Assistant, your guide to the Tech Griff portfolio, projects, skills and development journey.">
 
-  <title>Tech Griff Assistant | TGA</title>
+  <title>Tech Griff Assistant</title>
 
   <link rel="stylesheet" href="assist.css">
 </head>
 <body>
 
-  <div class="assistant-container">
+  <main class="assistant-container">
 
     <header class="assistant-header">
       <div class="assistant-brand">
@@ -31,88 +31,109 @@
 
       <div class="assistant-status">
         <span class="status-indicator"></span>
-        <span>Online</span>
+        <span>Ready to assist</span>
       </div>
     </header>
 
-    <main class="assistant-main">
+    <section class="assistant-main">
 
-      <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-section" id="welcomeSection">
 
-        <h2>Welcome to TGA</h2>
+        <h2>Hello! Welcome to <span>Tech Griff Assistant.</span></h2>
 
         <p>
-          I'm Tech Griff Assistant. Ask me about Tech Griff,
-          its projects, skills, interests or development journey.
+          I'm here to help you discover Tech Griff, explore projects,
+          learn about skills and interests, and find the information
+          you're looking for.
         </p>
 
-        <div class="suggestions" id="suggestions">
+        <div class="suggestions-section">
 
-          <button type="button" class="suggestion-btn" data-question="Who is Tech Griff?">
-            Who is Tech Griff?
-          </button>
+          <h3>What would you like to know?</h3>
 
-          <button type="button" class="suggestion-btn" data-question="Tell me about Gabmini AI.">
-            Tell me about Gabmini AI
-          </button>
+          <div class="suggestions-grid">
 
-          <button type="button" class="suggestion-btn" data-question="What is GriffCalc?">
-            What is GriffCalc?
-          </button>
+            <button type="button" class="suggestion-btn" data-question="Who is Tech Griff?">
+              <span>Who is Tech Griff?</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
 
-          <button type="button" class="suggestion-btn" data-question="Tell me about the Zero Trust Toolkit.">
-            What is Zero Trust?
-          </button>
+            <button type="button" class="suggestion-btn" data-question="Who is Gabby Griffith?">
+              <span>Who is Gabby Griffith?</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
 
-          <button type="button" class="suggestion-btn" data-question="What technologies does Tech Griff work with?">
-            Tech stack
-          </button>
+            <button type="button" class="suggestion-btn" data-question="What projects has Gabby Griffith developed?">
+              <span>What projects has he developed?</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
 
-          <button type="button" class="suggestion-btn" data-question="What are Tech Griff's interests?">
-            Interests
-          </button>
+            <button type="button" class="suggestion-btn" data-question="What are Gabby Griffith's technical skills and interests?">
+              <span>Technical skills and interests</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
 
+            <button type="button" class="suggestion-btn" data-question="What development tools does Gabby Griffith use?">
+              <span>Development tools</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button type="button" class="suggestion-btn" data-question="Tell me about Gabby Griffith's development journey.">
+              <span>Development journey</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+          </div>
         </div>
 
-      </section>
+      </div>
 
-      <section class="chat-messages" id="chatMessages"></section>
+      <div class="conversation-section" id="conversationSection" hidden>
+        <div class="conversation-messages" id="conversationMessages"></div>
+      </div>
 
-    </main>
+    </section>
 
     <footer class="assistant-footer">
 
-      <form class="input-area" id="chatForm">
+      <form class="message-form" id="messageForm">
 
         <textarea
-          id="userInput"
+          id="messageInput"
           placeholder="Ask Tech Griff Assistant..."
           rows="1"
-          aria-label="Message Tech Griff Assistant"
+          aria-label="Your message"
+          required
         ></textarea>
 
         <button type="submit" id="sendButton" aria-label="Send message">
-          <span>Send</span>
+          <span>➤</span>
         </button>
 
       </form>
 
-      <p class="input-caution">
-        TGA can make mistakes. Verify important information.
-      </p>
-
       <p class="assistant-copyright">
-        © <span id="copyrightYear"></span> Tech Griff. All rights reserved.
+        © <span id="copyrightYears">2026</span> Tech Griff
       </p>
 
     </footer>
 
-  </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
   <script src="knowledge.js"></script>
   <script src="assist.js"></script>
+
+  <script>
+    const startYear = 2026;
+    const currentYear = new Date().getFullYear();
+
+    document.getElementById("copyrightYears").textContent =
+      currentYear > startYear
+        ? `${startYear}–${currentYear}`
+        : startYear;
+  </script>
 
 </body>
 </html>
