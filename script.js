@@ -3,15 +3,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.getElementById("navLinks");
   const navItems = document.querySelectorAll(".nav-links a");
   const panels = document.querySelectorAll(".tab-panel");
-  const currentYear = document.getElementById("currentYear");
+
+  const startYear = document.getElementById("startYear");
+  const yearRange = document.getElementById("yearRange");
+
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
   const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  const THEME_KEY = "techgriff_theme";
+  const assistantLauncher = document.getElementById("assistantLauncher");
+  const assistantView = document.getElementById("assistantView");
+  const assistantBack = document.getElementById("assistantBack");
 
-  if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
+  const THEME_KEY = "techgriff_theme";
+  const ASSISTANT_STATE = "techGriffAssistantOpen";
+  const DEVELOPED_YEAR = 2026;
+
+  let assistantOpen = false;
+
+  const currentYear = new Date().getFullYear();
+
+  if (startYear && yearRange) {
+    startYear.textContent = DEVELOPED_YEAR;
+    yearRange.textContent =
+      currentYear > DEVELOPED_YEAR ? `–${currentYear}` : "";
   }
 
   function applyTheme(theme, savePreference = true) {
@@ -123,6 +138,85 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function showAssistant() {
+    if (!assistantView || assistantOpen) return;
+
+    assistantOpen = true;
+
+    assistantView.hidden = false;
+    assistantView.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("assistant-open");
+
+    closeMenu();
+
+    if (assistantLauncher) {
+      assistantLauncher.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  function hideAssistant(restoreFocus = true) {
+    if (!assistantView || !assistantOpen) return;
+
+    assistantOpen = false;
+
+    assistantView.hidden = true;
+    assistantView.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("assistant-open");
+
+    if (assistantLauncher) {
+      assistantLauncher.setAttribute("aria-expanded", "false");
+
+      if (restoreFocus) {
+        assistantLauncher.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function openAssistant() {
+    if (!assistantView || assistantOpen) return;
+
+    window.history.pushState(
+      {
+        ...(window.history.state || {}),
+        [ASSISTANT_STATE]: true
+      },
+      "",
+      window.location.href
+    );
+
+    showAssistant();
+  }
+
+  function closeAssistant() {
+    if (!assistantOpen) return;
+
+    if (window.history.state?.[ASSISTANT_STATE]) {
+      window.history.back();
+    } else {
+      hideAssistant();
+    }
+  }
+
+  if (assistantLauncher) {
+    assistantLauncher.addEventListener("click", openAssistant);
+  }
+
+  if (assistantBack) {
+    assistantBack.addEventListener("click", closeAssistant);
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+
+      if (assistantOpen) {
+        closeAssistant();
+      }
+    }
+  });
+
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", event => {
       event.stopPropagation();
@@ -145,18 +239,12 @@ document.addEventListener("DOMContentLoaded", () => {
         closeMenu();
       }
     });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
   }
 
   document.addEventListener("click", event => {
     const link = event.target.closest('a[href^="#"]');
 
-    if (!link) return;
+    if (!link || assistantOpen) return;
 
     const tabId = link.getAttribute("href").slice(1);
     const targetPanel = document.getElementById(tabId);
@@ -183,8 +271,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  window.addEventListener("popstate", openTabFromURL);
-  window.addEventListener("hashchange", openTabFromURL);
+  window.addEventListener("popstate", event => {
+    if (event.state?.[ASSISTANT_STATE]) {
+      showAssistant();
+      return;
+    }
+
+    hideAssistant();
+
+    openTabFromURL();
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (!assistantOpen) {
+      openTabFromURL();
+    }
+  });
 
   openTabFromURL();
+
+  if (window.history.state?.[ASSISTANT_STATE]) {
+    showAssistant();
+  }
 });
