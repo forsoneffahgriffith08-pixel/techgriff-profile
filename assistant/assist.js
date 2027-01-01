@@ -110,16 +110,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!cleanedMessage || isSending) return;
 
-    if (
-      API_URL.includes("tech-griff-assistant") ||
-      API_URL.includes("forsoneffahgriffith08.workers.dev")
-    ) {
-      addMessage(
-        "assistant",
-      );
-      return;
-    }
-
     showConversation();
     addMessage("user", cleanedMessage);
 
