@@ -69,7 +69,7 @@ const TECH_GRIFF_KNOWLEDGE = {
     "SPCK Editor",
     "GitHub",
     "Pydroid 3",
-    "Cloudflare"
+    "Cloudflare",
     "Hopscotch"
   ],
 
