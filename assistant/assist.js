@@ -12,6 +12,13 @@ document.addEventListener("DOMContentLoaded", () => {
   let isSending = false;
   const conversationHistory = [];
 
+  if (window.marked) {
+    marked.setOptions({
+      gfm: true,
+      breaks: true
+    });
+  }
+
   function showConversation() {
     welcomeSection.hidden = true;
     conversationSection.hidden = false;
@@ -19,6 +26,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function scrollToLatestMessage() {
     conversationMessages.scrollTop = conversationMessages.scrollHeight;
+  }
+
+  function renderMarkdown(content) {
+    if (!window.marked || !window.DOMPurify) {
+      return null;
+    }
+
+    const rawHTML = marked.parse(content);
+
+    const safeHTML = DOMPurify.sanitize(rawHTML, {
+      USE_PROFILES: {
+        html: true
+      }
+    });
+
+    return safeHTML;
   }
 
   function addMessage(role, content) {
@@ -31,7 +54,31 @@ document.addEventListener("DOMContentLoaded", () => {
       role === "user" ? "You" : "Tech Griff Assistant";
 
     const messageContent = document.createElement("div");
-    messageContent.textContent = content;
+    messageContent.className = "message-content";
+
+    if (role === "assistant") {
+      const formattedContent = renderMarkdown(content);
+
+      if (formattedContent !== null) {
+        messageContent.innerHTML = formattedContent;
+
+        messageContent.querySelectorAll("a").forEach(link => {
+          const url = link.getAttribute("href");
+
+          if (!url || !/^https?:\/\//i.test(url)) {
+            link.removeAttribute("href");
+            return;
+          }
+
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        });
+      } else {
+        messageContent.textContent = content;
+      }
+    } else {
+      messageContent.textContent = content;
+    }
 
     message.appendChild(roleLabel);
     message.appendChild(messageContent);
