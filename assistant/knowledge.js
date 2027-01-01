@@ -70,6 +70,7 @@ const TECH_GRIFF_KNOWLEDGE = {
     "GitHub",
     "Pydroid 3",
     "Cloudflare"
+    "Hopscotch"
   ],
 
   hostingPlatforms: [
@@ -102,7 +103,7 @@ const TECH_GRIFF_KNOWLEDGE = {
       name: "Zero Trust",
       category: "Cybersecurity Toolkit",
       description:
-        "A cybersecurity toolkit built around the principle 'Never Trust, Always Verify'.",
+        "A cybersecurity toolkit built around the security principle 'Never Trust, Always Verify'.",
       website: "https://zerotrust-toolkit.onrender.com",
       knownFeatures: [
         "Password Strength Checker",
