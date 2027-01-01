@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,8 +114,8 @@
 
       </form>
 
-      <p class="assistant-disclaimer">
-        AI-generated responses may occasionally be inaccurate.
+      <p class="assistant-copyright">
+        © <span id="copyrightYears">2026</span> Tech Griff
       </p>
 
     </footer>
@@ -123,6 +124,16 @@
 
   <script src="knowledge.js"></script>
   <script src="assist.js"></script>
+
+  <script>
+    const startYear = 2026;
+    const currentYear = new Date().getFullYear();
+
+    document.getElementById("copyrightYears").textContent =
+      currentYear > startYear
+        ? `${startYear}–${currentYear}`
+        : startYear;
+  </script>
 
 </body>
 </html>
