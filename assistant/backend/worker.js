@@ -1,4 +1,3 @@
-
 const SYSTEM_INSTRUCTIONS = `
 You are Tech Griff Assistant.
 
