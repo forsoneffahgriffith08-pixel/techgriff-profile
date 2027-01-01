@@ -97,7 +97,7 @@ function jsonResponse(data, status, headers) {
 
 function extractOutputText(data) {
   if (typeof data.output_text === "string") {
-    return data.output_text;
+    return data.output_text.trim();
   }
 
   const parts = [];
@@ -118,23 +118,41 @@ function extractOutputText(data) {
 
 export default {
   async fetch(request, env) {
-    const allowedOrigin = env.ALLOWED_ORIGIN || "*";
+    const allowedOrigin = env.ALLOWED_ORIGIN || "https://techgriff-profile.pages.dev";
     const origin = request.headers.get("Origin");
 
+    const allowedOrigins = allowedOrigin
+      .split(",")
+      .map(value => value.trim())
+      .filter(Boolean);
+
+    const wildcardAllowed = allowedOrigins.includes("*");
+
+    const originAllowed =
+      !origin ||
+      wildcardAllowed ||
+      allowedOrigins.includes(origin);
+
+    const corsOrigin = wildcardAllowed
+      ? "*"
+      : origin && originAllowed
+        ? origin
+        : allowedOrigins[0];
+
     const headers = {
-      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Origin": corsOrigin,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400",
       "Vary": "Origin"
     };
 
-    if (
-      allowedOrigin !== "*" &&
-      origin &&
-      origin !== allowedOrigin
-    ) {
+    if (!originAllowed) {
       return jsonResponse(
-        { error: "Origin not allowed." },
+        {
+          error: "Origin not allowed.",
+          receivedOrigin: origin
+        },
         403,
         headers
       );
@@ -149,7 +167,10 @@ export default {
 
     if (request.method !== "POST") {
       return jsonResponse(
-        { error: "Method not allowed." },
+        {
+          error: "Method not allowed.",
+          receivedMethod: request.method
+        },
         405,
         headers
       );
@@ -157,16 +178,38 @@ export default {
 
     if (!env.TGA_API_KEY) {
       return jsonResponse(
-        { error: "AI service is not configured." },
+        {
+          error: "AI service is not configured."
+        },
         500,
         headers
       );
     }
 
-    const model = env.OPENAI_MODEL || "gpt-6-luna";
+    if (!env.OPENAI_MODEL) {
+      return jsonResponse(
+        {
+          error: "OPENAI_MODEL is not configured."
+        },
+        500,
+        headers
+      );
+    }
 
     try {
-      const body = await request.json();
+      let body;
+
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse(
+          {
+            error: "Invalid JSON request body."
+          },
+          400,
+          headers
+        );
+      }
 
       const message =
         typeof body.message === "string"
@@ -175,7 +218,9 @@ export default {
 
       if (!message) {
         return jsonResponse(
-          { error: "Please enter a message." },
+          {
+            error: "Please enter a message."
+          },
           400,
           headers
         );
@@ -183,7 +228,9 @@ export default {
 
       if (message.length > 4000) {
         return jsonResponse(
-          { error: "Your message is too long." },
+          {
+            error: "Your message is too long."
+          },
           413,
           headers
         );
@@ -220,7 +267,7 @@ export default {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            model,
+            model: env.OPENAI_MODEL,
             instructions: SYSTEM_INSTRUCTIONS,
             input,
             max_output_tokens: 700
@@ -228,12 +275,25 @@ export default {
         }
       );
 
-      const result = await apiResponse.json();
+      let result;
+
+      try {
+        result = await apiResponse.json();
+      } catch {
+        return jsonResponse(
+          {
+            error: "The AI service returned an unreadable response."
+          },
+          502,
+          headers
+        );
+      }
 
       if (!apiResponse.ok) {
         return jsonResponse(
           {
-            error: "The AI service could not process your request."
+            error: "The AI service could not process your request.",
+            upstreamStatus: apiResponse.status
           },
           502,
           headers
@@ -244,21 +304,27 @@ export default {
 
       if (!reply) {
         return jsonResponse(
-          { error: "The AI returned an empty response." },
+          {
+            error: "The AI returned an empty response."
+          },
           502,
           headers
         );
       }
 
       return jsonResponse(
-        { reply },
+        {
+          reply
+        },
         200,
         headers
       );
 
-    } catch (error) {
+    } catch {
       return jsonResponse(
-        { error: "Unable to process your request. Please try again." },
+        {
+          error: "Unable to process your request. Please try again."
+        },
         500,
         headers
       );
