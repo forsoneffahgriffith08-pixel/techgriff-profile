@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tech Griff Assistant</title>
+
+  <meta name="description" content="Meet Tech Griff Assistant, your guide to the Tech Griff portfolio, projects, skills and development journey.">
+
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+
+  <main class="assistant-container">
+
+    <header class="assistant-header">
+      <div class="assistant-brand">
+        <div class="assistant-logo">
+          <span>TG</span>
+        </div>
+
+        <div class="assistant-brand-info">
+          <h1>Tech Griff Assistant</h1>
+          <p>Your guide to the Tech Griff portfolio</p>
+        </div>
+      </div>
+
+      <div class="assistant-status">
+        <span class="status-indicator"></span>
+        <span>Ready to assist</span>
+      </div>
+    </header>
+
+    <section class="assistant-main">
+
+      <div class="welcome-section" id="welcomeSection">
+
+        <div class="welcome-icon">
+          <span>TG</span>
+        </div>
+
+        <h2>Hello! Welcome to <span>Tech Griff Assistant.</span></h2>
+
+        <p>
+          I'm here to help you discover Tech Griff, explore projects,
+          learn about skills and interests, and find the information
+          you're looking for.
+        </p>
+
+        <div class="suggestions-section">
+          <h3>What would you like to know?</h3>
+
+          <div class="suggestions-grid">
+
+            <button class="suggestion-btn" data-question="Who is Tech Griff?">
+              <span>Who is Tech Griff?</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion-btn" data-question="Who is Gabby Griffith?">
+              <span>Who is Gabby Griffith?</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion-btn" data-question="What projects has Gabby Griffith developed?">
+              <span>What projects has he developed?</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion-btn" data-question="What are Gabby Griffith's technical skills and interests?">
+              <span>Technical skills and interests</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion-btn" data-question="What development tools does Gabby Griffith use?">
+              <span>Development tools</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+            <button class="suggestion-btn" data-question="Tell me about Gabby Griffith's development journey.">
+              <span>Development journey</span>
+              <span class="suggestion-arrow">↗</span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="conversation-section" id="conversationSection" hidden>
+        <div class="conversation-messages" id="conversationMessages"></div>
+      </div>
+
+    </section>
+
+    <footer class="assistant-footer">
+
+      <form class="message-form" id="messageForm">
+
+        <textarea
+          id="messageInput"
+          placeholder="Ask Tech Griff Assistant anything..."
+          rows="1"
+          aria-label="Your message"
+          required
+        ></textarea>
+
+        <button type="submit" id="sendButton" aria-label="Send message">
+          <span>➤</span>
+        </button>
+
+      </form>
+
+      <p class="assistant-disclaimer">
+        AI-generated responses may occasionally be inaccurate.
+      </p>
+
+    </footer>
+
+  </main>
+
+  <script src="assistant.js"></script>
+
+</body>
+</html>
