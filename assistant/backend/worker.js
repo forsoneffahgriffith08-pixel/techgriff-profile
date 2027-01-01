@@ -1,3 +1,4 @@
+
 const SYSTEM_INSTRUCTIONS = `
 You are Tech Griff Assistant.
 
@@ -155,13 +156,15 @@ export default {
       );
     }
 
-    if (!env.OPENAI_API_KEY) {
+    if (!env.TGA_API_KEY) {
       return jsonResponse(
         { error: "AI service is not configured." },
         500,
         headers
       );
     }
+
+    const model = env.OPENAI_MODEL || "gpt-6-luna";
 
     try {
       const body = await request.json();
@@ -214,11 +217,11 @@ export default {
         {
           method: "POST",
           headers: {
-            "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
+            "Authorization": `Bearer ${env.TGA_API_KEY}`,
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            model: env.OPENAI_MODEL || "gpt-6-mini",
+            model,
             instructions: SYSTEM_INSTRUCTIONS,
             input,
             max_output_tokens: 700
