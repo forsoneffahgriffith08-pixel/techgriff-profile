@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -169,7 +170,7 @@
 
         <a href="#contact" class="home-nav-card">
           <span class="home-nav-title">Contact</span>
-          <span class="home-nav-description">Have an idea, opportunity or something else? <p>I'd be pleased to hear from you.</p></span>
+          <span class="home-nav-description">Have an idea, opportunity or something else? I'd be pleased to hear from you.</span>
           <span class="home-nav-arrow" aria-hidden="true">→</span>
         </a>
 
@@ -432,9 +433,9 @@
         </div>
 
         <div class="contact-content">
-          
+
           <p>
-            Whether you'd like to discuss about technology, my projects, creative digital ideas, 
+            Whether you'd like to discuss about technology, my projects, creative digital ideas,
             or something else, I'd be glad to hear from you.
           </p>
 
@@ -485,8 +486,52 @@
 
   </main>
 
+  <section
+    class="assistant-view"
+    id="assistantView"
+    aria-label="Tech Griff Assistant"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="assistant-view-header">
+      <button
+        type="button"
+        class="assistant-back"
+        id="assistantBack"
+        aria-label="Back to portfolio"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to Portfolio</span>
+      </button>
+    </div>
+
+    <iframe
+      id="assistantFrame"
+      src="assistant/assist.html"
+      title="Tech Griff Assistant"
+      loading="eager"
+      allow="clipboard-read; clipboard-write"
+    ></iframe>
+  </section>
+
+  <button
+    type="button"
+    class="assistant-launcher"
+    id="assistantLauncher"
+    aria-label="Open Tech Griff Assistant"
+    aria-expanded="false"
+    title="Chat with Tech Griff Assistant"
+  >
+    <img
+      src="images/assistant-logo.png"
+      alt=""
+      class="assistant-launcher-logo"
+    >
+    <span class="assistant-launcher-label">Ask me</span>
+  </button>
+
   <footer class="footer">
-    © <span id="currentYear">2026</span> Griffith Effah Forson
+    © <span id="startYear">2026</span><span id="yearRange"></span> Griffith Effah Forson
   </footer>
 
 </body>
